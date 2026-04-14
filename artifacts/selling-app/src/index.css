@@ -18,21 +18,25 @@
 }
 
 :root {
-  --background: 35 57% 93%;
-  --foreground: 22 37% 9%;
-  --border: 34 38% 74%;
-  --input: 34 38% 74%;
-  --ring: 24 89% 53%;
-  --primary: 24 89% 53%;
+  --background: 0 0% 100%;
+  --foreground: 152 45% 10%;
+  --border: 145 22% 82%;
+  --input: 145 22% 82%;
+  --ring: 148 58% 34%;
+  --primary: 148 58% 34%;
   --primary-foreground: 0 0% 100%;
-  --muted: 36 43% 87%;
-  --muted-foreground: 25 17% 37%;
-  --radius: 1rem;
+  --muted: 142 34% 94%;
+  --muted-foreground: 152 18% 35%;
+  --radius: 1.25rem;
 }
 
 @layer base {
   * {
     @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
   }
 
   body {

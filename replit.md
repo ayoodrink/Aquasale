@@ -20,7 +20,9 @@ The main user-facing app is a React/Vite selling app at `/` with a shared Expres
 ## Selling App
 
 - **Artifact**: `artifacts/selling-app`
-- **Purpose**: storefront and seller dashboard for products, cart checkout, orders, and sales activity
+- **Purpose**: simple app-like storefront for clothing, perfumes, and watches, with cart checkout, seller dashboard, orders, and sales activity
+- **Languages**: Arabic, French, English
+- **Visual preference**: green and white design, simple and easy to use
 - **Data model**: products, orders, and order items in PostgreSQL via Drizzle
 - **API routes**: product CRUD, order create/list/detail/status update, dashboard summary, recent activity
 
