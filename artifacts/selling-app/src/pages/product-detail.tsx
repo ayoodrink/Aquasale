@@ -12,6 +12,8 @@ import { ArrowLeft, CheckCircle2, ChevronRight, Loader2, Minus, Plus, ShieldChec
 
 type Lang = "ar" | "fr" | "en";
 
+const WHATSAPP_PHONE_NUMBER = "212783722806";
+
 const copy = {
   ar: { brand: "JA", back: "العودة للتسوق", dashboard: "البائع", loading: "جاري التحميل...", missing: "المنتج غير موجود", checkout: "إتمام الطلب السريع", name: "الاسم الكامل", email: "البريد الإلكتروني", address: "عنوان التوصيل", total: "الإجمالي", buy: "اطلب الآن", placing: "جاري المعالجة...", view: "تتبع الطلب", available: "متوفر", quantity: "الكمية", success: "تم تأكيد طلبك بنجاح!", secure: "تسوق آمن ١٠٠٪", whatsapp: "اطلب عبر واتساب" },
   fr: { brand: "JA", back: "Retour", dashboard: "Vendeur", loading: "Chargement...", missing: "Produit introuvable", checkout: "Achat rapide", name: "Nom complet", email: "Email", address: "Adresse de livraison", total: "Total", buy: "Commander", placing: "Traitement...", view: "Suivre la commande", available: "en stock", quantity: "Quantité", success: "Commande confirmée !", secure: "Paiement 100% sécurisé", whatsapp: "Commander sur WhatsApp" },
@@ -81,7 +83,7 @@ const getWhatsAppProductUrl = (
       : lang === "fr"
         ? `Bonjour, je veux commander ce produit de JA :\n${item.name}\nCatégorie : ${item.category}\nPrix : ${price}\n${productUrl}`
         : `Hello, I want to order this JA product:\n${item.name}\nCategory: ${item.category}\nPrice: ${price}\n${productUrl}`;
-  return `https://wa.me/?text=${encodeURIComponent(message)}`;
+  return `https://wa.me/${WHATSAPP_PHONE_NUMBER}?text=${encodeURIComponent(message)}`;
 };
 
 export default function ProductDetail() {
