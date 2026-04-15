@@ -86,8 +86,8 @@ export default function OrderDetail() {
   const currentStatus = statuses.find(s => s.value === order.status) || statuses[0];
 
   return (
-    <div dir={isRtl ? "rtl" : "ltr"} className="min-h-screen bg-muted/40 font-sans selection:bg-primary/20 pb-20">
-      <header className="sticky top-0 z-40 bg-background/80 backdrop-blur-xl border-b border-border/40">
+    <div dir={isRtl ? "rtl" : "ltr"} className="min-h-screen bg-gradient-to-b from-sky-50 via-background to-background font-sans selection:bg-primary/20 pb-20">
+      <header className="sticky top-0 z-40 bg-background/90 backdrop-blur-xl border-b border-sky-100 shadow-sm shadow-sky-100/60">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-4 sm:px-6 h-16 sm:h-20">
           <div className="flex items-center gap-4">
             <Link href="/" className="flex items-center justify-center h-10 w-10 rounded-full bg-secondary/80 text-foreground hover:bg-primary hover:text-primary-foreground transition-colors group border border-border/50">
@@ -191,13 +191,13 @@ export default function OrderDetail() {
             ))}
           </div>
           
-          <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 rounded-2xl bg-foreground p-6 text-background shadow-lg">
+          <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 rounded-2xl bg-primary p-6 text-primary-foreground shadow-lg shadow-primary/20">
             <div className="flex items-center gap-2 opacity-80">
               <ShieldCheck className="w-5 h-5" />
               <span className="text-sm font-bold uppercase tracking-wider">{t.secure}</span>
             </div>
             <div className="flex items-end gap-4 text-center sm:text-right">
-              <span className="text-sm font-bold text-background/60 mb-1">{t.total}</span>
+              <span className="text-sm font-bold text-primary-foreground/70 mb-1">{t.total}</span>
               <span className="text-4xl font-black">{formatMoney(order.totalCents, lang)}</span>
             </div>
           </div>

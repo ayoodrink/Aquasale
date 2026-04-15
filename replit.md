@@ -23,7 +23,7 @@ The main user-facing app is a React/Vite selling app at `/` with a shared Expres
 - **Brand**: JA
 - **Purpose**: simple app-like storefront for clothing, perfumes, and watches, with cart checkout, seller dashboard, orders, and sales activity
 - **Languages**: Arabic, French, English with RTL support for Arabic
-- **Visual preference**: polished green and white design, simple and easy to use, mobile-app feel
+- **Visual preference**: OfferUp-inspired marketplace layout with a light blue and white color scheme, simple and easy to use, mobile-app feel
 - **Data model**: products, orders, and order items in PostgreSQL via Drizzle
 - **API routes**: product CRUD, order create/list/detail/status update, dashboard summary, recent activity
 

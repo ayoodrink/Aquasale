@@ -300,8 +300,8 @@ export default function Home() {
   };
 
   return (
-    <div dir={isRtl ? "rtl" : "ltr"} className="min-h-screen bg-muted/40 font-sans selection:bg-primary/20">
-      <header className="sticky top-0 z-40 bg-background/80 backdrop-blur-xl border-b border-border/40">
+    <div dir={isRtl ? "rtl" : "ltr"} className="min-h-screen bg-gradient-to-b from-sky-50 via-background to-background font-sans selection:bg-primary/20">
+      <header className="sticky top-0 z-40 bg-background/90 backdrop-blur-xl border-b border-sky-100 shadow-sm shadow-sky-100/60">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 h-16 sm:h-20">
           <Link href="/" className="flex items-center gap-2">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-primary-foreground font-black text-xl shadow-lg shadow-primary/20">
@@ -368,37 +368,37 @@ export default function Home() {
         ) : (
           <div className="grid gap-8 lg:grid-cols-[1fr_380px] xl:grid-cols-[1fr_420px] items-start">
             <div className="space-y-12">
-              <section className="relative overflow-hidden rounded-[2.5rem] bg-foreground text-background p-8 sm:p-12 shadow-2xl">
-                <div className="absolute top-0 right-0 -mr-20 -mt-20 h-64 w-64 rounded-full bg-primary/20 blur-3xl mix-blend-multiply"></div>
-                <div className="absolute bottom-0 left-0 -ml-20 -mb-20 h-64 w-64 rounded-full bg-secondary/10 blur-3xl mix-blend-multiply"></div>
+              <section className="relative overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-sky-400 via-cyan-400 to-blue-500 text-white p-8 sm:p-12 shadow-2xl shadow-sky-200/60">
+                <div className="absolute top-0 right-0 -mr-20 -mt-20 h-64 w-64 rounded-full bg-white/25 blur-3xl mix-blend-soft-light"></div>
+                <div className="absolute bottom-0 left-0 -ml-20 -mb-20 h-64 w-64 rounded-full bg-blue-200/25 blur-3xl mix-blend-soft-light"></div>
                 
                 <div className="relative z-10 max-w-2xl">
-                  <div className="inline-flex items-center gap-2 rounded-full bg-white/10 backdrop-blur-md px-4 py-2 text-xs font-bold uppercase tracking-wider text-background mb-6 border border-white/10">
-                    <span className="flex h-2 w-2 rounded-full bg-primary animate-pulse"></span>
+                  <div className="inline-flex items-center gap-2 rounded-full bg-white/20 backdrop-blur-md px-4 py-2 text-xs font-bold uppercase tracking-wider text-white mb-6 border border-white/30">
+                    <span className="flex h-2 w-2 rounded-full bg-white animate-pulse"></span>
                     {t.badge}
                   </div>
                   <h1 className="text-4xl sm:text-5xl md:text-6xl font-black leading-[1.1] mb-6 tracking-tight">
                     {t.title}
                   </h1>
-                  <p className="text-lg sm:text-xl text-white/70 leading-relaxed mb-10 max-w-xl">
+                  <p className="text-lg sm:text-xl text-white/85 leading-relaxed mb-10 max-w-xl">
                     {t.subtitle}
                   </p>
                   
                   {summary && (
-                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 border-t border-white/10 pt-8">
+                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 border-t border-white/25 pt-8">
                       <div>
-                        <div className="text-3xl font-black text-primary mb-1">{summary.productCount}</div>
-                        <div className="text-sm font-medium text-white/60">{t.products}</div>
+                        <div className="text-3xl font-black text-white mb-1">{summary.productCount}</div>
+                        <div className="text-sm font-medium text-white/75">{t.products}</div>
                       </div>
                       <div>
-                        <div className="text-3xl font-black text-primary mb-1">{summary.orderCount}</div>
-                        <div className="text-sm font-medium text-white/60">{t.orders}</div>
+                        <div className="text-3xl font-black text-white mb-1">{summary.orderCount}</div>
+                        <div className="text-sm font-medium text-white/75">{t.orders}</div>
                       </div>
                       <div className="col-span-2 sm:col-span-1">
-                        <div className="text-2xl font-black text-primary mb-1 mt-1 truncate">
+                        <div className="text-2xl font-black text-white mb-1 mt-1 truncate">
                           {formatMoney(summary.totalRevenueCents, lang)}
                         </div>
-                        <div className="text-sm font-medium text-white/60">{t.sales}</div>
+                        <div className="text-sm font-medium text-white/75">{t.sales}</div>
                       </div>
                     </div>
                   )}
@@ -415,7 +415,7 @@ export default function Home() {
                       onClick={() => setActiveCategory(null)}
                       className={`rounded-full px-6 py-2.5 text-sm font-bold transition-all duration-200 ${
                         activeCategory === null 
-                          ? "bg-foreground text-background shadow-md" 
+                          ? "bg-primary text-primary-foreground shadow-md shadow-primary/20" 
                           : "bg-background text-muted-foreground border border-border hover:border-primary/30 hover:text-foreground"
                       }`}
                     >
@@ -427,7 +427,7 @@ export default function Home() {
                         onClick={() => setActiveCategory(category)}
                         className={`rounded-full px-6 py-2.5 text-sm font-bold transition-all duration-200 ${
                           activeCategory === category 
-                            ? "bg-foreground text-background shadow-md" 
+                            ? "bg-primary text-primary-foreground shadow-md shadow-primary/20" 
                             : "bg-background text-muted-foreground border border-border hover:border-primary/30 hover:text-foreground"
                         }`}
                       >
@@ -573,7 +573,7 @@ export default function Home() {
                     </div>
                     <h2 className="text-2xl font-bold tracking-tight text-foreground">{t.cart}</h2>
                   </div>
-                  <span className="flex h-7 min-w-[1.75rem] items-center justify-center rounded-full bg-foreground px-2 text-xs font-bold text-background">
+                  <span className="flex h-7 min-w-[1.75rem] items-center justify-center rounded-full bg-primary px-2 text-xs font-bold text-primary-foreground">
                     {cart.reduce((acc, line) => acc + line.quantity, 0)}
                   </span>
                 </div>
@@ -664,7 +664,7 @@ export default function Home() {
                       
                       <button 
                         disabled={createOrder.isPending} 
-                        className="group relative flex w-full items-center justify-center gap-2 overflow-hidden rounded-xl bg-foreground px-6 py-4 font-bold text-background transition-all hover:bg-foreground/90 disabled:opacity-70 mt-2"
+                        className="group relative flex w-full items-center justify-center gap-2 overflow-hidden rounded-xl bg-primary px-6 py-4 font-bold text-primary-foreground transition-all hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/20 disabled:opacity-70 mt-2"
                       >
                         {createOrder.isPending ? (
                           <>
@@ -692,8 +692,8 @@ export default function Home() {
         )}
       </main>
 
-      <nav className="fixed bottom-6 left-1/2 z-50 flex w-[calc(100%-3rem)] max-w-sm -translate-x-1/2 items-center justify-around rounded-full bg-foreground/95 backdrop-blur-xl px-2 py-2 text-xs font-bold text-background/70 shadow-2xl lg:hidden">
-        <a href="#catalog" className="flex flex-col items-center gap-1 p-2 hover:text-background transition-colors">
+      <nav className="fixed bottom-6 left-1/2 z-50 flex w-[calc(100%-3rem)] max-w-sm -translate-x-1/2 items-center justify-around rounded-full border border-sky-100 bg-background/95 backdrop-blur-xl px-2 py-2 text-xs font-bold text-muted-foreground shadow-2xl shadow-sky-100/80 lg:hidden">
+        <a href="#catalog" className="flex flex-col items-center gap-1 p-2 hover:text-primary transition-colors">
           <Store className="h-5 w-5" />
           <span>{t.catalog}</span>
         </a>
@@ -710,7 +710,7 @@ export default function Home() {
             )}
           </button>
         </div>
-        <Link href="/admin" className="flex flex-col items-center gap-1 p-2 hover:text-background transition-colors">
+        <Link href="/admin" className="flex flex-col items-center gap-1 p-2 hover:text-primary transition-colors">
           <TrendingUp className="h-5 w-5" />
           <span>{t.admin}</span>
         </Link>

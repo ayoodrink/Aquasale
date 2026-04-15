@@ -100,8 +100,8 @@ export default function Admin() {
   };
 
   return (
-    <div className="min-h-screen bg-muted/30 text-foreground font-sans selection:bg-primary/20 pb-20">
-      <header className="sticky top-0 z-40 bg-background/80 backdrop-blur-xl border-b border-border/40">
+    <div className="min-h-screen bg-gradient-to-b from-sky-50 via-background to-background text-foreground font-sans selection:bg-primary/20 pb-20">
+      <header className="sticky top-0 z-40 bg-background/90 backdrop-blur-xl border-b border-sky-100 shadow-sm shadow-sky-100/60">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 h-16 sm:h-20">
           <div className="flex items-center gap-3">
             <Link href="/" className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-primary-foreground font-black text-xl shadow-lg shadow-primary/20 hover:scale-105 transition-transform">
@@ -121,14 +121,14 @@ export default function Admin() {
       </header>
 
       <main className="mx-auto max-w-7xl space-y-8 px-4 sm:px-6 pt-8">
-        <section className="relative overflow-hidden rounded-[2rem] bg-foreground text-background p-6 sm:p-10 shadow-2xl">
-          <div className="absolute top-0 right-0 -mr-20 -mt-20 h-64 w-64 rounded-full bg-primary/20 blur-3xl mix-blend-multiply"></div>
-          <div className="absolute bottom-0 left-0 -ml-20 -mb-20 h-64 w-64 rounded-full bg-secondary/10 blur-3xl mix-blend-multiply"></div>
+        <section className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-sky-400 via-cyan-400 to-blue-500 text-white p-6 sm:p-10 shadow-2xl shadow-sky-200/60">
+          <div className="absolute top-0 right-0 -mr-20 -mt-20 h-64 w-64 rounded-full bg-white/25 blur-3xl mix-blend-soft-light"></div>
+          <div className="absolute bottom-0 left-0 -ml-20 -mb-20 h-64 w-64 rounded-full bg-blue-200/25 blur-3xl mix-blend-soft-light"></div>
           
           <div className="relative z-10">
             <div className="flex items-center justify-between mb-8">
               <h2 className="text-3xl sm:text-4xl font-black tracking-tight">Overview</h2>
-              <span className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-primary/80 bg-primary/10 px-3 py-1.5 rounded-full">
+              <span className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-white bg-white/20 px-3 py-1.5 rounded-full border border-white/25">
                 <Activity className="h-3.5 w-3.5" />
                 Live
               </span>
@@ -143,7 +143,7 @@ export default function Admin() {
                     <TrendingUp className="h-4 w-4" />
                     <p className="text-sm font-bold">Revenue</p>
                   </div>
-                  <p className="text-3xl font-black text-primary truncate" title={formatMoney(summary?.totalRevenueCents ?? 0)}>{formatMoney(summary?.totalRevenueCents ?? 0)}</p>
+                  <p className="text-3xl font-black text-white truncate" title={formatMoney(summary?.totalRevenueCents ?? 0)}>{formatMoney(summary?.totalRevenueCents ?? 0)}</p>
                 </div>
                 <div className="rounded-2xl bg-white/5 border border-white/10 p-5 backdrop-blur-sm transition-all hover:bg-white/10">
                   <div className="flex items-center gap-2 text-white/60 mb-2">
@@ -228,7 +228,7 @@ export default function Admin() {
               <div className="pt-4">
                 <button 
                   disabled={createProduct.isPending || updateProduct.isPending}
-                  className="w-full flex items-center justify-center gap-2 rounded-xl bg-foreground px-5 py-4 text-sm font-bold text-background transition-all hover:bg-foreground/90 disabled:opacity-70 group"
+                  className="w-full flex items-center justify-center gap-2 rounded-xl bg-primary px-5 py-4 text-sm font-bold text-primary-foreground transition-all hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/20 disabled:opacity-70 group"
                 >
                   {(createProduct.isPending || updateProduct.isPending) ? (
                     <Loader2 className="w-5 h-5 animate-spin" />

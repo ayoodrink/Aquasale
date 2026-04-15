@@ -164,8 +164,8 @@ export default function ProductDetail() {
   const whatsAppUrl = getWhatsAppProductUrl(product.id, product.priceCents, item, lang);
 
   return (
-    <div dir={isRtl ? "rtl" : "ltr"} className="min-h-screen bg-muted/40 font-sans selection:bg-primary/20 pb-20">
-      <header className="sticky top-0 z-40 bg-background/80 backdrop-blur-xl border-b border-border/40">
+    <div dir={isRtl ? "rtl" : "ltr"} className="min-h-screen bg-gradient-to-b from-sky-50 via-background to-background font-sans selection:bg-primary/20 pb-20">
+      <header className="sticky top-0 z-40 bg-background/90 backdrop-blur-xl border-b border-sky-100 shadow-sm shadow-sky-100/60">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 h-16 sm:h-20">
           <div className="flex items-center gap-4">
             <Link href="/" className="flex items-center justify-center h-10 w-10 rounded-full bg-secondary/80 text-foreground hover:bg-primary hover:text-primary-foreground transition-colors group border border-border/50">
@@ -328,7 +328,7 @@ export default function ProductDetail() {
                   
                   <button 
                     disabled={createOrder.isPending || product.stock === 0} 
-                    className="group relative flex w-full items-center justify-center gap-2 overflow-hidden rounded-xl bg-foreground px-6 py-5 font-bold text-background transition-all hover:bg-foreground/90 hover:shadow-lg hover:shadow-foreground/10 disabled:opacity-70"
+                    className="group relative flex w-full items-center justify-center gap-2 overflow-hidden rounded-xl bg-primary px-6 py-5 font-bold text-primary-foreground transition-all hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/20 disabled:opacity-70"
                   >
                     {createOrder.isPending ? (
                       <>

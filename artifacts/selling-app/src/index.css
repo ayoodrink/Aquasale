@@ -21,17 +21,17 @@
 }
 
 :root {
-  --background: 144 20% 99%;
-  --foreground: 150 50% 10%;
-  --border: 144 15% 90%;
-  --input: 144 15% 90%;
-  --ring: 152 70% 32%;
-  --primary: 152 70% 32%;
+  --background: 202 100% 99%;
+  --foreground: 218 48% 13%;
+  --border: 202 45% 88%;
+  --input: 202 45% 88%;
+  --ring: 198 90% 48%;
+  --primary: 198 90% 48%;
   --primary-foreground: 0 0% 100%;
-  --secondary: 144 20% 92%;
-  --secondary-foreground: 150 50% 15%;
-  --muted: 144 15% 95%;
-  --muted-foreground: 150 20% 45%;
+  --secondary: 199 95% 93%;
+  --secondary-foreground: 215 45% 18%;
+  --muted: 200 75% 96%;
+  --muted-foreground: 216 24% 45%;
   --radius: 1rem;
 }
 
