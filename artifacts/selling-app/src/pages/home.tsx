@@ -9,7 +9,7 @@ import {
   useListProducts,
 } from "@workspace/api-client-react";
 import type { Product } from "@workspace/api-client-react";
-import { ShoppingBag, ChevronRight, Loader2, Minus, Plus, Trash2, ShieldCheck, CheckCircle2, TrendingUp, Package, Store } from "lucide-react";
+import { ShoppingBag, ChevronRight, Loader2, Minus, Plus, Trash2, ShieldCheck, CheckCircle2, TrendingUp, Package, Store, MessageCircle } from "lucide-react";
 
 type Lang = "ar" | "fr" | "en";
 
@@ -54,6 +54,7 @@ const copy = {
     remove: "إزالة",
     success: "تم تأكيد طلبك بنجاح!",
     secure: "تسوق آمن ١٠٠٪",
+    whatsapp: "اطلب عبر واتساب",
   },
   fr: {
     brand: "JA",
@@ -84,6 +85,7 @@ const copy = {
     remove: "Retirer",
     success: "Commande confirmée avec succès !",
     secure: "Paiement 100% sécurisé",
+    whatsapp: "Commander sur WhatsApp",
   },
   en: {
     brand: "JA",
@@ -114,6 +116,7 @@ const copy = {
     remove: "Remove",
     success: "Order confirmed successfully!",
     secure: "100% Secure Checkout",
+    whatsapp: "Order on WhatsApp",
   },
 } satisfies Record<Lang, Record<string, string>>;
 
@@ -169,6 +172,29 @@ const localizeProduct = (product: Product, lang: Lang) =>
     description: product.description,
     category: product.category,
   };
+
+const getProductUrl = (productId: number) => {
+  if (typeof window === "undefined") {
+    return "";
+  }
+  return new URL(`${import.meta.env.BASE_URL}products/${productId}`.replace(/\/+/g, "/"), window.location.origin).toString();
+};
+
+const getWhatsAppProductUrl = (
+  product: Product,
+  item: { name: string; description: string; category: string },
+  lang: Lang,
+) => {
+  const productUrl = getProductUrl(product.id);
+  const price = formatMoney(product.priceCents, lang);
+  const message =
+    lang === "ar"
+      ? `مرحبا، أريد طلب هذا المنتج من JA:\n${item.name}\nالقسم: ${item.category}\nالسعر: ${price}\n${productUrl}`
+      : lang === "fr"
+        ? `Bonjour, je veux commander ce produit de JA :\n${item.name}\nCatégorie : ${item.category}\nPrix : ${price}\n${productUrl}`
+        : `Hello, I want to order this JA product:\n${item.name}\nCategory: ${item.category}\nPrice: ${price}\n${productUrl}`;
+  return `https://wa.me/?text=${encodeURIComponent(message)}`;
+};
 
 export default function Home() {
   const queryClient = useQueryClient();
@@ -416,9 +442,10 @@ export default function Home() {
                   <div className="grid gap-6 sm:grid-cols-2 md:grid-cols-3">
                     {featuredProducts.map((product) => {
                       const item = localizeProduct(product, lang);
+                      const whatsAppUrl = getWhatsAppProductUrl(product, item, lang);
                       return (
                         <div key={product.id} className="group relative flex flex-col overflow-hidden rounded-[2rem] bg-background border border-border/50 shadow-sm transition-all duration-300 hover:shadow-xl hover:shadow-primary/5 hover:-translate-y-1">
-                          <Link href={`/products/${product.id}`} className="absolute inset-0 z-0" />
+                          <a href={whatsAppUrl} target="_blank" rel="noreferrer" className="absolute inset-0 z-0" aria-label={t.whatsapp} />
                           <div className="relative aspect-[4/3] overflow-hidden bg-secondary/30">
                             <div className="absolute top-4 right-4 z-10 rounded-full bg-background/90 backdrop-blur-sm px-3 py-1 text-xs font-bold text-foreground border border-border/50">
                               {product.stock > 0 ? (
@@ -440,14 +467,25 @@ export default function Home() {
                             
                             <div className="flex items-center justify-between mt-auto pointer-events-auto">
                               <p className="text-xl font-black text-foreground">{formatMoney(product.priceCents, lang)}</p>
-                              <button 
-                                onClick={(e) => { e.preventDefault(); e.stopPropagation(); addToCart(product); }}
-                                disabled={product.stock === 0}
-                                className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-primary-foreground transition-transform hover:scale-110 hover:shadow-lg hover:shadow-primary/20 disabled:opacity-50 disabled:hover:scale-100"
-                                aria-label={t.add}
-                              >
-                                <Plus className="h-5 w-5" />
-                              </button>
+                              <div className="flex items-center gap-2">
+                                <a
+                                  href={whatsAppUrl}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  className="flex h-10 w-10 items-center justify-center rounded-full bg-[#25D366] text-white transition-transform hover:scale-110 hover:shadow-lg"
+                                  aria-label={t.whatsapp}
+                                >
+                                  <MessageCircle className="h-5 w-5" />
+                                </a>
+                                <button
+                                  onClick={(e) => { e.preventDefault(); e.stopPropagation(); addToCart(product); }}
+                                  disabled={product.stock === 0}
+                                  className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-primary-foreground transition-transform hover:scale-110 hover:shadow-lg hover:shadow-primary/20 disabled:opacity-50 disabled:hover:scale-100"
+                                  aria-label={t.add}
+                                >
+                                  <Plus className="h-5 w-5" />
+                                </button>
+                              </div>
                             </div>
                           </div>
                         </div>
@@ -477,9 +515,10 @@ export default function Home() {
                   <div className="grid gap-4 sm:grid-cols-2">
                     {filteredProducts.map((product) => {
                       const item = localizeProduct(product, lang);
+                      const whatsAppUrl = getWhatsAppProductUrl(product, item, lang);
                       return (
                         <div key={product.id} className="group relative flex gap-4 rounded-[1.5rem] bg-background p-3 border border-border/50 shadow-sm transition-all hover:shadow-md hover:border-primary/20">
-                          <Link href={`/products/${product.id}`} className="absolute inset-0 z-0" />
+                          <a href={whatsAppUrl} target="_blank" rel="noreferrer" className="absolute inset-0 z-0" aria-label={t.whatsapp} />
                           <div className="relative h-28 w-28 shrink-0 overflow-hidden rounded-[1rem] bg-secondary/30">
                             <img 
                               src={product.imageUrl} 
@@ -494,13 +533,25 @@ export default function Home() {
                             
                             <div className="mt-auto flex items-center justify-between pointer-events-auto">
                               <p className="font-black text-foreground">{formatMoney(product.priceCents, lang)}</p>
-                              <button 
-                                onClick={(e) => { e.preventDefault(); e.stopPropagation(); addToCart(product); }}
-                                disabled={product.stock === 0}
-                                className="rounded-full bg-secondary px-3 py-1.5 text-xs font-bold text-secondary-foreground hover:bg-primary hover:text-primary-foreground transition-colors disabled:opacity-50"
-                              >
-                                {t.add}
-                              </button>
+                              <div className="flex items-center gap-2">
+                                <a
+                                  href={whatsAppUrl}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  className="flex items-center gap-1 rounded-full bg-[#25D366] px-3 py-1.5 text-xs font-bold text-white transition-colors hover:bg-[#1ebe5d]"
+                                  aria-label={t.whatsapp}
+                                >
+                                  <MessageCircle className="h-3.5 w-3.5" />
+                                  <span className="hidden sm:inline">{t.whatsapp}</span>
+                                </a>
+                                <button
+                                  onClick={(e) => { e.preventDefault(); e.stopPropagation(); addToCart(product); }}
+                                  disabled={product.stock === 0}
+                                  className="rounded-full bg-secondary px-3 py-1.5 text-xs font-bold text-secondary-foreground hover:bg-primary hover:text-primary-foreground transition-colors disabled:opacity-50"
+                                >
+                                  {t.add}
+                                </button>
+                              </div>
                             </div>
                           </div>
                         </div>

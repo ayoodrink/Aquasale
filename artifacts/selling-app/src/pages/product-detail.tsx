@@ -8,14 +8,14 @@ import {
   useCreateOrder,
   useGetProduct,
 } from "@workspace/api-client-react";
-import { ArrowLeft, CheckCircle2, ChevronRight, Loader2, Minus, Plus, ShieldCheck, ShoppingBag, Store } from "lucide-react";
+import { ArrowLeft, CheckCircle2, ChevronRight, Loader2, Minus, Plus, ShieldCheck, ShoppingBag, Store, MessageCircle } from "lucide-react";
 
 type Lang = "ar" | "fr" | "en";
 
 const copy = {
-  ar: { brand: "JA", back: "العودة للتسوق", dashboard: "البائع", loading: "جاري التحميل...", missing: "المنتج غير موجود", checkout: "إتمام الطلب السريع", name: "الاسم الكامل", email: "البريد الإلكتروني", address: "عنوان التوصيل", total: "الإجمالي", buy: "اطلب الآن", placing: "جاري المعالجة...", view: "تتبع الطلب", available: "متوفر", quantity: "الكمية", success: "تم تأكيد طلبك بنجاح!", secure: "تسوق آمن ١٠٠٪" },
-  fr: { brand: "JA", back: "Retour", dashboard: "Vendeur", loading: "Chargement...", missing: "Produit introuvable", checkout: "Achat rapide", name: "Nom complet", email: "Email", address: "Adresse de livraison", total: "Total", buy: "Commander", placing: "Traitement...", view: "Suivre la commande", available: "en stock", quantity: "Quantité", success: "Commande confirmée !", secure: "Paiement 100% sécurisé" },
-  en: { brand: "JA", back: "Back to Shop", dashboard: "Seller", loading: "Loading...", missing: "Product not found", checkout: "Quick Checkout", name: "Full Name", email: "Email Address", address: "Delivery Address", total: "Total", buy: "Buy Now", placing: "Processing...", view: "Track Order", available: "in stock", quantity: "Quantity", success: "Order confirmed!", secure: "100% Secure Checkout" },
+  ar: { brand: "JA", back: "العودة للتسوق", dashboard: "البائع", loading: "جاري التحميل...", missing: "المنتج غير موجود", checkout: "إتمام الطلب السريع", name: "الاسم الكامل", email: "البريد الإلكتروني", address: "عنوان التوصيل", total: "الإجمالي", buy: "اطلب الآن", placing: "جاري المعالجة...", view: "تتبع الطلب", available: "متوفر", quantity: "الكمية", success: "تم تأكيد طلبك بنجاح!", secure: "تسوق آمن ١٠٠٪", whatsapp: "اطلب عبر واتساب" },
+  fr: { brand: "JA", back: "Retour", dashboard: "Vendeur", loading: "Chargement...", missing: "Produit introuvable", checkout: "Achat rapide", name: "Nom complet", email: "Email", address: "Adresse de livraison", total: "Total", buy: "Commander", placing: "Traitement...", view: "Suivre la commande", available: "en stock", quantity: "Quantité", success: "Commande confirmée !", secure: "Paiement 100% sécurisé", whatsapp: "Commander sur WhatsApp" },
+  en: { brand: "JA", back: "Back to Shop", dashboard: "Seller", loading: "Loading...", missing: "Product not found", checkout: "Quick Checkout", name: "Full Name", email: "Email Address", address: "Delivery Address", total: "Total", buy: "Buy Now", placing: "Processing...", view: "Track Order", available: "in stock", quantity: "Quantity", success: "Order confirmed!", secure: "100% Secure Checkout", whatsapp: "Order on WhatsApp" },
 };
 
 const productCopy: Record<string, Record<Lang, { name: string; description: string; category: string }>> = {
@@ -59,6 +59,30 @@ const getLang = (): Lang => {
 
 const formatMoney = (cents: number, lang: Lang) =>
   new Intl.NumberFormat(lang === "ar" ? "ar-MA" : lang === "fr" ? "fr-MA" : "en-US", { style: "currency", currency: "MAD", minimumFractionDigits: 0 }).format(cents / 100);
+
+const getProductUrl = (productId: number) => {
+  if (typeof window === "undefined") {
+    return "";
+  }
+  return new URL(`${import.meta.env.BASE_URL}products/${productId}`.replace(/\/+/g, "/"), window.location.origin).toString();
+};
+
+const getWhatsAppProductUrl = (
+  productId: number,
+  priceCents: number,
+  item: { name: string; description: string; category: string },
+  lang: Lang,
+) => {
+  const productUrl = getProductUrl(productId);
+  const price = formatMoney(priceCents, lang);
+  const message =
+    lang === "ar"
+      ? `مرحبا، أريد طلب هذا المنتج من JA:\n${item.name}\nالقسم: ${item.category}\nالسعر: ${price}\n${productUrl}`
+      : lang === "fr"
+        ? `Bonjour, je veux commander ce produit de JA :\n${item.name}\nCatégorie : ${item.category}\nPrix : ${price}\n${productUrl}`
+        : `Hello, I want to order this JA product:\n${item.name}\nCategory: ${item.category}\nPrice: ${price}\n${productUrl}`;
+  return `https://wa.me/?text=${encodeURIComponent(message)}`;
+};
 
 export default function ProductDetail() {
   const params = useParams();
@@ -135,6 +159,7 @@ export default function ProductDetail() {
   }
 
   const item = productCopy[product.name]?.[lang] ?? product;
+  const whatsAppUrl = getWhatsAppProductUrl(product.id, product.priceCents, item, lang);
 
   return (
     <div dir={isRtl ? "rtl" : "ltr"} className="min-h-screen bg-muted/40 font-sans selection:bg-primary/20 pb-20">
@@ -219,6 +244,15 @@ export default function ProductDetail() {
                 <p className="text-lg leading-relaxed text-muted-foreground">
                   {item.description}
                 </p>
+                <a
+                  href={whatsAppUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#25D366] px-5 py-4 font-black text-white transition-all hover:bg-[#1ebe5d] hover:shadow-lg sm:w-auto"
+                >
+                  <MessageCircle className="h-5 w-5" />
+                  {t.whatsapp}
+                </a>
               </div>
             </section>
             
@@ -306,6 +340,15 @@ export default function ProductDetail() {
                       </>
                     )}
                   </button>
+                  <a
+                    href={whatsAppUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-[#25D366] px-6 py-4 font-bold text-white transition-all hover:bg-[#1ebe5d] hover:shadow-lg"
+                  >
+                    <MessageCircle className="h-5 w-5" />
+                    {t.whatsapp}
+                  </a>
                   
                   <div className="flex items-center justify-center gap-1.5 mt-4 text-sm text-muted-foreground font-medium">
                     <ShieldCheck className="h-4 w-4 text-primary" />
